@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Car Details | DriveEase</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+  <header id="site-header"></header>
+
+  <main class="flex-1 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
+    <a href="/cars" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-emerald-600 mb-6">← Back to Cars</a>
+
+    <div id="loading-state" class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-slate-500 text-sm">Loading car details...</div>
+
+    <div id="car-detail" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+      <!-- Car Info -->
+      <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm">
+        <img id="car-image" src="" alt="Car" class="w-full h-72 sm:h-96 object-cover bg-slate-900" />
+        <div class="p-6 sm:p-8">
+          <span id="car-category" class="text-xs font-bold uppercase tracking-widest text-emerald-600"></span>
+          <h1 id="car-name" class="font-display text-3xl font-extrabold text-slate-900 mt-1 mb-3"></h1>
+          <p id="car-description" class="text-slate-600 text-sm leading-relaxed mb-6"></p>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+              <p class="text-[11px] text-slate-400 font-semibold uppercase">Fuel Type</p>
+              <p id="car-fuel" class="text-sm font-bold text-slate-900 mt-0.5"></p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+              <p class="text-[11px] text-slate-400 font-semibold uppercase">Transmission</p>
+              <p id="car-transmission" class="text-sm font-bold text-slate-900 mt-0.5"></p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+              <p class="text-[11px] text-slate-400 font-semibold uppercase">Seats</p>
+              <p id="car-seats" class="text-sm font-bold text-slate-900 mt-0.5"></p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+              <p class="text-[11px] text-slate-400 font-semibold uppercase">Price / Day</p>
+              <p id="car-price-spec" class="text-sm font-bold text-emerald-600 mt-0.5"></p>
+            </div>
+          </div>
+
+          <div id="booked-ranges-box" class="hidden mt-6 p-4 rounded-xl bg-amber-50 border border-amber-200">
+            <p class="text-xs font-bold text-amber-900 mb-2">Already Reserved Dates</p>
+            <div id="booked-ranges-list" class="flex flex-wrap gap-2 text-xs text-amber-800"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Booking Form -->
+      <aside class="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-md sticky top-24">
+        <div class="pb-4 mb-5 border-b border-slate-100">
+          <span id="sidebar-price" class="font-display text-3xl font-extrabold text-slate-900"></span>
+          <span class="text-sm text-slate-500"> / day</span>
+        </div>
+
+        <form id="booking-form" class="space-y-4">
+          <div>
+            <label for="pickup-date" class="block text-xs font-semibold text-slate-600 mb-1">Pickup Date</label>
+            <input type="date" id="pickup-date" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <div>
+            <label for="return-date" class="block text-xs font-semibold text-slate-600 mb-1">Return Date</label>
+            <input type="date" id="return-date" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-100 space-y-1.5 text-sm">
+            <div class="flex justify-between text-slate-600">
+              <span>Duration</span>
+              <span id="calc-days" class="font-semibold text-slate-900">0 day(s)</span>
+            </div>
+            <div class="flex justify-between items-center pt-2 border-t border-slate-200">
+              <span class="font-bold text-slate-900">Total Cost</span>
+              <span id="calc-total" class="font-display text-xl font-extrabold text-emerald-600">₹0</span>
+            </div>
+          </div>
+
+          <p id="booking-error" class="hidden text-xs text-rose-600 bg-rose-50 border border-rose-200 rounded-xl p-3"></p>
+
+          <button type="submit" id="book-btn" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition shadow-md">
+            Book Now
+          </button>
+        </form>
+      </aside>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/car-detail.js"></script>
+</body>
+</html>

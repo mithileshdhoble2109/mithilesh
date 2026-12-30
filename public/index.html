@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DriveEase | Modern Car Rental Booking</title>
+  <meta name="description" content="Rent reliable SUVs, sedans, hatchbacks, and electric cars online with DriveEase. Transparent daily pricing and instant booking." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+  <header id="site-header"></header>
+
+  <main class="flex-1">
+    <!-- Hero Section -->
+    <section class="relative min-h-[540px] flex items-center bg-[#070C17] overflow-hidden">
+      <img src="/assets/images/hero-suv.jpg" alt="DriveEase modern SUV"
+           class="absolute inset-0 w-full h-full object-cover object-center" />
+      <div class="hero-overlay absolute inset-0"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
+        <div class="max-w-xl animate-fade-up">
+          <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-semibold mb-5">
+            Simple · Transparent · Reliable
+          </span>
+          <h1 class="font-display text-4xl sm:text-5xl font-extrabold text-white leading-tight mb-4">
+            Find &amp; Book Your Next Car in Minutes
+          </h1>
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-7">
+            Choose from well-maintained SUVs, sedans, hatchbacks, and electric vehicles at honest daily rates with zero hidden hassle.
+          </p>
+
+          <!-- Hero Car Search -->
+          <form id="hero-search-form" class="bg-white/95 backdrop-blur-md p-2.5 rounded-2xl shadow-2xl flex flex-col sm:flex-row gap-2 mb-6">
+            <input type="text" id="hero-search-input" placeholder="Search by car name (e.g. BMW, Tesla)..."
+                   class="flex-1 px-3.5 py-2.5 rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-slate-50" />
+            <select id="hero-category-select"
+                    class="px-3.5 py-2.5 rounded-xl text-sm text-slate-700 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="all">All Categories</option>
+            </select>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition shrink-0">
+              Search Cars
+            </button>
+          </form>
+
+          <div class="flex flex-wrap gap-3">
+            <a href="/cars" class="px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition shadow-lg">
+              Browse Cars →
+            </a>
+            <a href="/login?mode=register" class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm transition">
+              Create Account
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Cars -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-emerald-600 mb-1">Featured Fleet</p>
+          <h2 class="font-display text-3xl font-extrabold text-slate-900">Popular Rental Cars</h2>
+        </div>
+        <a href="/cars" class="text-sm font-semibold text-slate-700 hover:text-emerald-600 transition">
+          Search &amp; View All Cars →
+        </a>
+      </div>
+
+      <div id="featured-cars-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <p class="text-sm text-slate-500 col-span-full">Loading featured cars...</p>
+      </div>
+    </section>
+
+    <!-- Simple 3-Step Section -->
+    <section class="bg-white border-t border-slate-200/80 py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="font-display text-2xl font-extrabold text-slate-900 text-center mb-10">How DriveEase Works</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+          <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100">
+            <div class="w-10 h-10 mx-auto mb-3 rounded-xl bg-emerald-500/15 text-emerald-600 font-bold flex items-center justify-center">1</div>
+            <h3 class="font-display font-bold text-slate-900 mb-1">Choose a Car</h3>
+            <p class="text-sm text-slate-600">Search by name or filter by category to find the right ride.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100">
+            <div class="w-10 h-10 mx-auto mb-3 rounded-xl bg-emerald-500/15 text-emerald-600 font-bold flex items-center justify-center">2</div>
+            <h3 class="font-display font-bold text-slate-900 mb-1">Select Dates</h3>
+            <p class="text-sm text-slate-600">Pick your pickup and return dates to see the automatic total cost.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100">
+            <div class="w-10 h-10 mx-auto mb-3 rounded-xl bg-emerald-500/15 text-emerald-600 font-bold flex items-center justify-center">3</div>
+            <h3 class="font-display font-bold text-slate-900 mb-1">Confirm &amp; Drive</h3>
+            <p class="text-sm text-slate-600">Submit your booking and track its status in your dashboard.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- About & Contact Section -->
+    <section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="bg-white rounded-2xl border border-slate-200/80 p-8 shadow-sm">
+          <p class="text-xs font-bold uppercase tracking-widest text-emerald-600 mb-2">About DriveEase</p>
+          <h2 class="font-display text-2xl font-extrabold text-slate-900 mb-3">Built for Effortless Travel</h2>
+          <p class="text-sm text-slate-600 leading-relaxed mb-4">
+            DriveEase makes self-drive car rentals straightforward with transparent daily rates, well-serviced vehicles, and real-time availability checks so you never run into double-booked dates.
+          </p>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Whether you need a compact city hatchback, a business sedan, an electric vehicle, or a 7-seater family SUV, you can reserve your car online in minutes.
+          </p>
+        </div>
+
+        <div id="contact" class="bg-[#070C17] text-white rounded-2xl p-8 shadow-sm flex flex-col justify-between">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-emerald-400 mb-2">Contact Us</p>
+            <h2 class="font-display text-2xl font-extrabold mb-3">Need Help With a Booking?</h2>
+            <p class="text-sm text-slate-300 leading-relaxed mb-6">
+              Our support team is available daily from 8:00 AM to 10:00 PM IST for pickup assistance, schedule changes, and fleet inquiries.
+            </p>
+          </div>
+          <div class="space-y-2.5 text-sm">
+            <p class="text-slate-200"><span class="text-slate-400">Email:</span> support@driveease.com</p>
+            <p class="text-slate-200"><span class="text-slate-400">Phone:</span> +91 98765 43210</p>
+            <p class="text-slate-200"><span class="text-slate-400">Location:</span> Bandra Kurla Complex, Mumbai, India</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Bookings | DriveEase</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+  <header id="site-header"></header>
+
+  <main class="flex-1 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-widest text-emerald-600 mb-1">My Dashboard</p>
+        <h1 class="font-display text-3xl font-extrabold text-slate-900">Booking History</h1>
+      </div>
+      <a href="/cars" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition">+ Book Another Car</a>
+    </div>
+
+    <!-- Customer Profile Card -->
+    <section id="customer-profile" class="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm mb-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div>
+        <p class="text-[11px] font-semibold uppercase text-slate-400">Customer Name</p>
+        <p id="profile-name" class="font-display text-base font-bold text-slate-900 mt-0.5">—</p>
+      </div>
+      <div>
+        <p class="text-[11px] font-semibold uppercase text-slate-400">Email</p>
+        <p id="profile-email" class="text-sm font-medium text-slate-700 mt-0.5">—</p>
+      </div>
+      <div>
+        <p class="text-[11px] font-semibold uppercase text-slate-400">Phone</p>
+        <p id="profile-phone" class="text-sm font-medium text-slate-700 mt-0.5">—</p>
+      </div>
+    </section>
+
+    <div id="bookings-list" class="space-y-4">
+      <p class="text-sm text-slate-500">Loading your bookings...</p>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/bookings.js"></script>
+</body>
+</html>
